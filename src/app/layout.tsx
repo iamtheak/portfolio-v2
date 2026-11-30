@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Press_Start_2P, VT323 } from "next/font/google";
 import "./globals.css";
 import { SiteChrome } from "../components/SiteChrome";
+import { siteUrl } from "../lib/seo";
 
 const pixel = Press_Start_2P({
   variable: "--font-pixel",
@@ -16,9 +17,8 @@ const vt = VT323({
 });
 
 export const metadata: Metadata = {
-  title: "Adarsha Karki — Full Stack Developer",
-  description:
-    "Retro 8-bit portfolio of Adarsha Karki: boss-battle tech stack, quests (projects), hobbies and contact.",
+  metadataBase: siteUrl,
+  robots: { index: true, follow: true },
   icons: {
     icon: [
       { url: "/favicon/favicon-16x16.png", sizes: "16x16", type: "image/png" },

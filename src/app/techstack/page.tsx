@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import { TechBattle } from "../../components/TechBattle";
+import { pageMetadata } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Boss Battle — Adarsha Karki",
-  description: "Pick an opponent and fight: React, Next.js, Python, PostgreSQL.",
-};
+export const metadata = pageMetadata(
+  "/techstack",
+  "Full Stack Technologies | Adarsha Karki",
+  "Explore the technologies Adarsha Karki works with, including React, Next.js, Python, and PostgreSQL, through an interactive boss battle.",
+);
 
 export default function TechStackPage() {
   return <TechBattle />;

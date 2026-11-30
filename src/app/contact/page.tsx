@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import { Contact } from "../../components/Contact";
+import { pageMetadata } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Save Point — Adarsha Karki",
-  description: "Contact Adarsha Karki: drop a message at the save point.",
-};
+export const metadata = pageMetadata(
+  "/contact",
+  "Contact | Adarsha Karki",
+  "Get in touch with Adarsha Karki about full stack development projects, collaborations, and job opportunities.",
+);
 
 export default function ContactPage() {
   return <Contact />;
