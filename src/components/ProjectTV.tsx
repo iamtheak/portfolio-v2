@@ -3,6 +3,7 @@
 import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Html, OrbitControls, useGLTF } from "@react-three/drei";
+import { PROJECT_TV_MODEL } from "../lib/project-tv";
 import { Box3, DoubleSide, Float32BufferAttribute, Group, Matrix4, Mesh, ShaderMaterial, Spherical, Vector3, type BufferGeometry } from "three";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -98,7 +99,7 @@ function Television({ project }: { project: PreviewProject }) {
   if (project.preview.type === "website" && !visitedWebsites.some((visited) => visited.preview.src === project.preview.src)) {
     setVisitedWebsites([...visitedWebsites, project]);
   }
-  const { scene } = useGLTF("/3d/old_tv%20(1).glb");
+  const { scene } = useGLTF(PROJECT_TV_MODEL);
   const invalidate = useThree((state) => state.invalidate);
   const preview = useRef<HTMLDivElement>(null);
   const attachPreview = useCallback((element: HTMLDivElement | null) => {

@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 
 const STORAGE_KEY = "ak-music-on";
 const BG_VOLUME = 0.35;
@@ -55,6 +56,7 @@ function storedPreference(): boolean {
 }
 
 export function MusicProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const [enabled, setEnabled] = useState(true);
   const enabledRef = useRef(enabled);
   const unlockedRef = useRef(false);
@@ -128,19 +130,22 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     // Restore browser storage after the shared server/client initial render.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setEnabled(preference);
-    const bg = new Audio("/audio/background.m4a");
+    const bg = new Audio();
+    bg.preload = "none";
+    bg.src = "/audio/background.m4a";
     bg.loop = true;
     bg.volume = BG_VOLUME;
-    bg.preload = "auto";
-    const boss = new Audio("/audio/bossbattle.m4a");
+    const boss = new Audio();
+    boss.preload = "none";
+    boss.src = "/audio/bossbattle.m4a";
     boss.loop = true;
     boss.volume = BOSS_VOLUME;
-    boss.preload = "auto";
     bgRef.current = bg;
     bossRef.current = boss;
     for (const sound of Object.keys(SOUND_FILES) as Sound[]) {
-      const audio = new Audio(SOUND_FILES[sound]);
-      audio.preload = "auto";
+      const audio = new Audio();
+      audio.preload = "none";
+      audio.src = SOUND_FILES[sound];
       audio.volume = 0.65;
       soundsRef.current[sound] = audio;
     }
@@ -163,6 +168,13 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       soundsRef.current = {};
     };
   }, [apply, stopSounds]);
+
+  useEffect(() => {
+    if (pathname !== "/techstack" || !enabled) return;
+    for (const audio of [bossRef.current, ...Object.values(soundsRef.current)]) {
+      if (audio?.preload === "none") audio.preload = "auto";
+    }
+  }, [pathname, enabled]);
 
   const toggle = useCallback(() => {
     setEnabled((prev) => {

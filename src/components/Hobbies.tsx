@@ -6,9 +6,9 @@ import { Ticker } from "./Ticker";
 import styles from "./Hobbies.module.css";
 
 const HOBBIES = [
-  { title: "GAMING", subtitle: "CASUAL GAMER. FPS AND SURVIVAL.", details: "Valorant, Minecraft, Friend Slop", image: "/gif/gaming.gif", face: styles.front, pitch: -20, yaw: -25 },
-  { title: "MUSIC", subtitle: "AVID MUSIC LISTENER. R&B AND ROCK.", details: "The Weeknd, Tory Lanez, Pantera", image: "/gif/music.gif", face: styles.right, pitch: -20, yaw: -65 },
-  { title: "LIFTING", subtitle: "AVERAGE LIFTER. CHRONIC SHOULDER PAIN.", details: "Push Pull Legs Rest U/L", image: "/gif/lift.gif", face: styles.top, pitch: -55, yaw: -40 },
+  { title: "GAMING", subtitle: "CASUAL GAMER. FPS AND SURVIVAL.", details: "Valorant, Minecraft, Friend Slop", image: "/gif/gaming.webp", face: styles.front, pitch: -20, yaw: -25 },
+  { title: "MUSIC", subtitle: "AVID MUSIC LISTENER. R&B AND ROCK.", details: "The Weeknd, Tory Lanez, Pantera", image: "/gif/music.webp", face: styles.right, pitch: -20, yaw: -65 },
+  { title: "LIFTING", subtitle: "AVERAGE LIFTER. CHRONIC SHOULDER PAIN.", details: "Push Pull Legs Rest U/L", image: "/gif/lift.webp", face: styles.top, pitch: -55, yaw: -40 },
 ];
 
 // Fixed arithmetic positions keep the starfield stable without a render loop.
