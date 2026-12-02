@@ -170,9 +170,9 @@ export function Projects() {
     >
       <div className="mx-auto max-w-6xl px-4 py-14">
         <p className="font-pixel text-[10px] text-pink">LVL 03 — SIDE QUESTS</p>
-        <h2 className="mt-2 font-pixel text-[12px] lg:text-2xl">
+        <h1 className="mt-2 font-pixel text-[12px] lg:text-2xl">
           QUEST LOG<span className="text-neon">.</span>
-        </h2>
+        </h1>
 
         <div ref={gridRef} className="relative mx-auto mt-8 flex w-[90%] flex-col gap-3 lg:block lg:w-full">
           {/* Compact list; its scroll speed is independent of the card gaps. */}

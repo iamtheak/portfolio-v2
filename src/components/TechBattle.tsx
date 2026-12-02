@@ -298,9 +298,9 @@ export function TechBattle() {
     <section id="stack" aria-label="Tech stack boss battle" className="scroll-mt-20 border-b-4 border-ink bg-base">
       <div className="mx-auto max-w-6xl px-4 py-14">
         <p className="font-pixel text-[10px] text-blue">LVL 02 — TECH STACK</p>
-        <h2 className="mt-2 font-pixel text-lg sm:text-2xl">
+        <h1 className="mt-2 font-pixel text-lg sm:text-2xl">
           BOSS BATTLE<span className="text-neon">.</span>
-        </h2>
+        </h1>
         <p className="mt-3 max-w-3xl font-vt text-2xl text-muted">
           FOUR BOSSES GUARD THIS STACK. DEFEAT IS PURELY COSMETIC — NO GAME OVERS, NO BLOCKED
           SCROLLING. FIGHT FOR FUN.

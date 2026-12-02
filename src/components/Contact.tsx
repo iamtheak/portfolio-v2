@@ -59,9 +59,9 @@ export function Contact() {
     <section id="contact" aria-label="Contact" className="scroll-mt-20 bg-base">
       <div className="mx-auto max-w-4xl px-4 py-14 pb-10">
         <p className="font-pixel text-[10px] text-yellow">LVL 05 — SAVE POINT</p>
-        <h2 className="mt-2 font-pixel text-lg sm:text-2xl">
+        <h1 className="mt-2 font-pixel text-lg sm:text-2xl">
           CONTACT<span className="text-neon">.</span>
-        </h2>
+        </h1>
         <p className="mt-3 font-vt text-2xl text-muted">
           GOT A QUEST, A ROLE, OR JUST WANNA TALK PIXELS? DROP A MESSAGE.
         </p>
